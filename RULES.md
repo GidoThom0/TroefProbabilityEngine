@@ -14,11 +14,11 @@ Rules marked **(?)** are assumptions, not yet confirmed.
 
 - In turn, each player calls how many tricks they will win, from 0 up to their hand size.
 - Players hear the calls made before theirs.
-- The last caller may call any number, even if the calls then add up to the number of tricks. **(?)**
+- The last caller may not make the calls add up to the number of tricks. E.g. with 5 tricks and 3 already called, they can't call 2.
 
 ## Playing
 
-- The first caller leads the first trick. **(?)**
+- The player after the first caller leads the first trick.
 - The winner of a trick leads the next one. **(?)**
 - Players must follow the led suit if they can, otherwise they may play any card. **(?)**
 - Troef may be led at any time. **(?)**
