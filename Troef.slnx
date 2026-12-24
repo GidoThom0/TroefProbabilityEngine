@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Troef.Application/Troef.Application.csproj" />
+    <Project Path="src/Troef.Domain/Troef.Domain.csproj" />
+    <Project Path="src/Troef.Infrastructure/Troef.Infrastructure.csproj" />
+    <Project Path="src/Troef.Presentation/Troef.Presentation.csproj" />
+    <Project Path="src/Troef.Shared/Troef.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Troef.Infrastructure.Tests/Troef.Infrastructure.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <File Path="FINDINGS.md" />
+    <File Path="README.md" />
+  </Folder>
+</Solution>
