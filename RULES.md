@@ -19,11 +19,11 @@ Rules marked **(?)** are assumptions, not yet confirmed.
 ## Playing
 
 - The player after the first caller leads the first trick.
-- The winner of a trick leads the next one. **(?)**
-- Players must follow the led suit if they can, otherwise they may play any card. **(?)**
-- Troef may be led at any time. **(?)**
-- The highest troef wins the trick. With no troef played, the highest card of the led suit wins. **(?)**
+- The winner of a trick leads the next one.
+- Players must follow the led suit if they can, otherwise they may play any card.
+- Troef may be led at any time.
+- The highest troef wins the trick. With no troef played, the highest card of the led suit wins.
 
 ## Making a call
 
-- A call is made only by winning exactly that many tricks, no more and no fewer. **(?)**
+- A call is made only by winning exactly that many tricks, no more and no fewer.
