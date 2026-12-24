@@ -35,7 +35,7 @@ public class ProbabilityEngine
             where card != roundDetails.TroefCard && !roundDetails.MainPlayerHand.Cards.Contains(card)
             select card;
 
-        return unseenCards.ToArray();
+        return [.. unseenCards];
     }
 
     private IEnumerable<int> GetAllowedCalls(RoundDetails roundDetails)
