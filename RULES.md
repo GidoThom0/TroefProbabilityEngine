@@ -8,7 +8,7 @@ Rules marked **(?)** are assumptions, not yet confirmed.
 - Cards rank from Two (lowest) to Ace (highest).
 - 7 rounds. Round 1 deals 7 cards each, then one fewer every round, down to 1 card in round 7.
 - Each round has a troef card, and its suit is troef for that round.
-- The troef card is turned up from the deck, so nobody holds it. **(?)**
+- The troef card is turned up from the deck, so nobody holds it.
 
 ## Calling
 
