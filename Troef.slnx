@@ -12,5 +12,6 @@
   <Folder Name="/tools/">
     <File Path="FINDINGS.md" />
     <File Path="README.md" />
+    <File Path="RULES.md" />
   </Folder>
 </Solution>
