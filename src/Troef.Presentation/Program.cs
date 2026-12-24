@@ -18,6 +18,8 @@ var cardFactory = new CardFactory();
 var handFactory = new HandFactory(cardFactory);
 var roundDetailsFactory = new RoundDetailsFactory(cardFactory, handFactory);
 
+var probabilityEngine = new ProbabilityEngine(gameDetails.PlayerCount);
+
 for (int currentRound = 1; currentRound <= 7; currentRound++) // TODO: Should this run logic not sit in a Domain file?
 {
     // Troef card
@@ -40,7 +42,7 @@ for (int currentRound = 1; currentRound <= 7; currentRound++) // TODO: Should th
 
     // Calculate probabilities
     Console.WriteLine("Here are the probabilities for every call:");
-    foreach (var prediction in ProbabilityEngine.CalculateProbabilities(roundDetails))
+    foreach (var prediction in probabilityEngine.CalculateProbabilities(roundDetails))
     {
         Console.WriteLine($"Call {prediction.Call}: {prediction.Probability:P1}");
     }

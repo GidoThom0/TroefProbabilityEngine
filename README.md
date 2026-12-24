@@ -2,7 +2,7 @@
 
 Console app that estimates the probability of each possible call in a round of Troef, based on your hand, the troef card and earlier calls.
 
-> Work in progress: `ProbabilityEngine` doesn't calculate anything yet.
+It simulates 10,000 random deals per call, following the [rules](RULES.md). Opponents are assumed to always try to win tricks.
 
 ## Usage
 

@@ -1,7 +1,5 @@
 # Troef rules
 
-Rules marked **(?)** are assumptions, not yet confirmed.
-
 ## Setup
 
 - 2–7 players, standard 52-card deck, no jokers.
