@@ -1,17 +1,15 @@
 <Solution>
-  <Folder Name="/src/">
-    <Project Path="src/Troef.Application/Troef.Application.csproj" />
-    <Project Path="src/Troef.Domain/Troef.Domain.csproj" />
-    <Project Path="src/Troef.Infrastructure/Troef.Infrastructure.csproj" />
-    <Project Path="src/Troef.Presentation/Troef.Presentation.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/Troef.Infrastructure.Tests/Troef.Infrastructure.Tests.csproj" />
-  </Folder>
-  <Folder Name="/tools/">
+  <Folder Name="/docs/">
     <File Path="FINDINGS.md" />
     <File Path="PROBABILITY_ENGINE.md" />
     <File Path="README.md" />
     <File Path="RULES.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Troef.Cli/Troef.Cli.csproj" />
+    <Project Path="src/Troef.Domain/Troef.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Troef.Infrastructure.Tests/Troef.Infrastructure.Tests.csproj" />
   </Folder>
 </Solution>

@@ -7,7 +7,7 @@ It simulates 10,000 random deals per call, following the [rules](RULES.md). Oppo
 ## Usage
 
 ```powershell
-dotnet run --project src/Troef.Presentation
+dotnet run --project src/Troef.Cli
 ```
 
 Requires .NET 11. A game has 2–7 players and 7 rounds; round 1 deals 7 cards, one fewer each round.
@@ -21,6 +21,4 @@ Enter cards as `<value>: <suit>`, separated by `;` (Ace = 1, Jack = 11, Queen = 
 ## Structure
 
 - `Troef.Domain` – model, game rules and probability engine
-- `Troef.Application` – interfaces
-- `Troef.Infrastructure` – factories that turn input into cards
-- `Troef.Presentation` – console entry point and parsers
+- `Troef.Cli` – console app and input parsing
