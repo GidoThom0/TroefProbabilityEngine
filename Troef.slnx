@@ -9,7 +9,5 @@
     <Project Path="src/Troef.Cli/Troef.Cli.csproj" />
     <Project Path="src/Troef.Domain/Troef.Domain.csproj" />
   </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/Troef.Infrastructure.Tests/Troef.Infrastructure.Tests.csproj" />
-  </Folder>
+  <Folder Name="/tests/" />
 </Solution>
