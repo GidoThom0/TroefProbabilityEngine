@@ -8,8 +8,4 @@
         <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
     </PropertyGroup>
 
-    <ItemGroup>
-      <ProjectReference Include="..\Troef.Shared\Troef.Shared.csproj" />
-    </ItemGroup>
-
 </Project>
