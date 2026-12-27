@@ -8,19 +8,18 @@ Console.WriteLine("Welcome to the Troef probability engine!");
 var mainPlayerName = GetInfoFromUser("What is your name? ", "Main player name was not given.");
 
 // Get the player names in order.
-var playerCountString = GetInfoFromUser("How many players are there? (min: 2, max: 7) ", "Number of players were not given.");
+var playerCountString = GetInfoFromUser($"How many players are there? (min: {GameDetails.MinPlayers}, max: {GameDetails.MaxPlayers}) ", "Number of players were not given.");
 var playerCount = NumbersParser.ParseInt(playerCountString);
 
 // Collect game details.
-var gameDetails = GameDetailsFactory.Create(mainPlayerName, playerCount);
+var gameDetails = GameDetails.Create(mainPlayerName, playerCount);
 
 var cardFactory = new CardFactory();
 var handFactory = new HandFactory(cardFactory);
-var roundDetailsFactory = new RoundDetailsFactory(cardFactory, handFactory);
 
 var probabilityEngine = new ProbabilityEngine(gameDetails.PlayerCount);
 
-for (int currentRound = 1; currentRound <= 7; currentRound++) // TODO: Should this run logic not sit in a Domain file?
+for (int currentRound = 1; currentRound <= GameDetails.MaxRounds; currentRound++) // TODO: Should this run logic not sit in a Domain file?
 {
     // Troef card
     var troefCardDetailsString = GetInfoFromUser($"For Round {currentRound}, what is the Troef card? ", "Troef card was not given");
@@ -38,7 +37,9 @@ for (int currentRound = 1; currentRound <= 7; currentRound++) // TODO: Should th
     var prevCallTotalString = GetInfoFromUser($"For Round {currentRound}, what is the total call amount so far? ", "Total call amount were not given.");
     var prevCallTotal = NumbersParser.ParseInt(prevCallTotalString);
 
-    var roundDetails = roundDetailsFactory.CreateRoundDetails(gameDetails, number, suit, cardsDetails, currentRound, prevCallCount, prevCallTotal);
+    var troefCard = cardFactory.CreateCard(number, suit);
+    var hand = handFactory.CreateHand(cardsDetails);
+    var roundDetails = RoundDetails.Create(gameDetails, currentRound, troefCard, hand, prevCallCount, prevCallTotal);
 
     // Calculate probabilities
     Console.WriteLine("Here are the probabilities for every call:");

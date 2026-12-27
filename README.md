@@ -20,8 +20,7 @@ Enter cards as `<value>: <suit>`, separated by `;` (Ace = 1, Jack = 11, Queen = 
 
 ## Structure
 
-- `Troef.Domain` – model and probability engine
+- `Troef.Domain` – model, game rules and probability engine
 - `Troef.Application` – interfaces
-- `Troef.Infrastructure` – factories and validation
+- `Troef.Infrastructure` – factories that turn input into cards
 - `Troef.Presentation` – console entry point and parsers
-- `Troef.Shared` – shared types
