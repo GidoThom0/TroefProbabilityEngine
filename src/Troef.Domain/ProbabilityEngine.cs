@@ -126,7 +126,7 @@ public class ProbabilityEngine
 
     private static Card ChooseLead(List<Card> hand, CardSuit troef, bool wantsTrick) =>
         wantsTrick
-            ? hand.MaxBy(card => card.Number)! // TODO: Why not use GetStrength here?
+            ? hand.MaxBy(card => card.Number)! // TODO: Improve this? It depends highly on how the players play.
             : hand.MinBy(card => GetStrength(card, troef))!;
 
     private static Card ChooseFollow(List<Card> hand, CardSuit ledSuit, Card winningCard, CardSuit troef, bool wantsTrick)
