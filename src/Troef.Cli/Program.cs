@@ -13,34 +13,36 @@ var playerCount = NumbersParser.ParseInt(playerCountString);
 // Collect game details.
 var gameDetails = GameDetails.Create(mainPlayerName, playerCount);
 
-var probabilityEngine = new ProbabilityEngine(gameDetails.PlayerCount);
+var game = new Game(gameDetails);
 
-for (int currentRound = 1; currentRound <= GameDetails.MaxRounds; currentRound++) // TODO: Should this run logic not sit in a Domain file?
+while (!game.IsFinished)
 {
     // Troef card
-    var troefCardDetailsString = GetInfoFromUser($"For Round {currentRound}, what is the Troef card? ", "Troef card was not given");
+    var troefCardDetailsString = GetInfoFromUser($"For Round {game.CurrentRound}, what is the Troef card? ", "Troef card was not given");
     var troefCard = CardDetailsParser.ParseCard(troefCardDetailsString);
 
     // Main player's hand
-    var cardsDetailsString = GetInfoFromUser($"For Round {currentRound}, what are the values of the cards in your hand? ", "Card values were not given.");
+    var cardsDetailsString = GetInfoFromUser($"For Round {game.CurrentRound}, what are the values of the cards in your hand? ", "Card values were not given.");
     var hand = CardDetailsParser.ParseHand(cardsDetailsString);
     
     // Number of calls before main player
-    var prevCallCountString = GetInfoFromUser($"For Round {currentRound}, how many players made a call before you? ", "Number of calls were not given.");
+    var prevCallCountString = GetInfoFromUser($"For Round {game.CurrentRound}, how many players made a call before you? ", "Number of calls were not given.");
     var prevCallCount = NumbersParser.ParseInt(prevCallCountString);
     
     // Total of previous calls
-    var prevCallTotalString = GetInfoFromUser($"For Round {currentRound}, what is the total call amount so far? ", "Total call amount were not given.");
+    var prevCallTotalString = GetInfoFromUser($"For Round {game.CurrentRound}, what is the total call amount so far? ", "Total call amount were not given.");
     var prevCallTotal = NumbersParser.ParseInt(prevCallTotalString);
 
-    var roundDetails = RoundDetails.Create(gameDetails, currentRound, troefCard, hand, prevCallCount, prevCallTotal);
-
     // Calculate probabilities
+    var predictions = game.CalculateProbabilities(troefCard, hand, prevCallCount, prevCallTotal);
+
     Console.WriteLine("Here are the probabilities for every call:");
-    foreach (var prediction in probabilityEngine.CalculateProbabilities(roundDetails))
+    foreach (var prediction in predictions)
     {
         Console.WriteLine($"Call {prediction.Call}: {prediction.Probability:P1}");
     }
+
+    game.StartNextRound();
 }
 
 Console.WriteLine("Game has finished.");
