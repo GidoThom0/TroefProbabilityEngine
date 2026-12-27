@@ -1,10 +1,19 @@
 namespace Troef.Domain;
 
-public sealed record GameDetails(string MainPlayerName, int PlayerCount)
+public sealed record GameDetails
 {
     public const int MinPlayers = 2;
     public const int MaxPlayers = 7;
     public const int MaxRounds = 7;
+
+    private GameDetails(string mainPlayerName, int playerCount)
+    {
+        MainPlayerName = mainPlayerName;
+        PlayerCount = playerCount;
+    }
+    
+    public string MainPlayerName { get; }
+    public int PlayerCount { get; }
 
     public static GameDetails Create(string mainPlayerName, int playerCount)
     {

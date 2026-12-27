@@ -1,7 +1,21 @@
 namespace Troef.Domain;
 
-public sealed record RoundDetails(Card TroefCard, Hand MainPlayerHand, int CallCount, int CallTotal)
+public sealed record RoundDetails
 {
+
+    private RoundDetails(Card troefCard, Hand mainPlayerHand, int callCount, int callTotal)
+    {
+        TroefCard = troefCard;
+        MainPlayerHand = mainPlayerHand;
+        CallCount = callCount;
+        CallTotal = callTotal;
+    }
+    
+    public Card TroefCard { get; }
+    public Hand MainPlayerHand { get; }
+    public int CallCount { get; }
+    public int CallTotal { get; }
+    
     public static RoundDetails Create(GameDetails gameDetails, int roundNumber, Card troefCard, Hand mainPlayerHand, int callCount, int callTotal)
     {
         if (mainPlayerHand.Size != GameDetails.GetHandSize(roundNumber)) throw new ArgumentException("The number of cards doesn't line up with the round number.");
