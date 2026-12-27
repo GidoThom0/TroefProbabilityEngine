@@ -6,6 +6,10 @@ public sealed record RoundDetails(Card TroefCard, Hand MainPlayerHand, int CallC
     {
         if (mainPlayerHand.Size != GameDetails.GetHandSize(roundNumber)) throw new ArgumentException("The number of cards doesn't line up with the round number.");
 
+        if (mainPlayerHand.Cards.Distinct().Count() != mainPlayerHand.Size) throw new ArgumentException("The same card can't be in your hand more than once.");
+
+        if (mainPlayerHand.Cards.Contains(troefCard)) throw new ArgumentException("The troef card can't be in your hand.");
+
         if (callCount < 0 || callCount >= gameDetails.PlayerCount) throw new ArgumentException($"Player call count must be above or equal to 0 and below the total player count ({callCount}).");
 
         if (callTotal < 0) throw new ArgumentException("Player call total must be above or equal to 0.");
