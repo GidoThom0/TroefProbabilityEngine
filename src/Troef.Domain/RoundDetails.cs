@@ -13,7 +13,13 @@ public sealed record RoundDetails
     
     public Card TroefCard { get; }
     public Hand MainPlayerHand { get; }
+    /// <summary>
+    /// The number of calls made before the main player's turn.
+    /// </summary>
     public int CallCount { get; }
+    /// <summary>
+    /// The total of the calls made before the main player's turn.
+    /// </summary>
     public int CallTotal { get; }
     
     public static RoundDetails Create(GameDetails gameDetails, int roundNumber, Card troefCard, Hand mainPlayerHand, int callCount, int callTotal)

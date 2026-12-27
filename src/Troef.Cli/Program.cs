@@ -1,4 +1,5 @@
-﻿using Troef.Domain;
+﻿using Troef.Cli;
+using Troef.Domain;
 
 Console.WriteLine("Welcome to the Troef probability engine!");
 
