@@ -12,10 +12,10 @@ dotnet run --project src/Troef.Cli
 
 Requires .NET 11. A game has 2–7 players and 7 rounds; round 1 deals 7 cards, one fewer each round.
 
-Enter cards as `<value>: <suit>`, separated by `;` (Ace = 1, Jack = 11, Queen = 12, King = 13):
+Enter each card as its value (A, 2–10, J, Q, K) and suit letter (S, H, D, C), separated by spaces. Upper or lower case both work:
 
 ```
-1: Spades; 3: hearts; 12: Diamonds; 5: Clubs
+as 3h qd 5c
 ```
 
 ## Structure

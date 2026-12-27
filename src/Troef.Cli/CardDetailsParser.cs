@@ -4,44 +4,46 @@ namespace Troef.Cli;
 
 public static class CardDetailsParser
 {
-    // TODO: Improve errors
-    private const string ErrorMessage = "Card details must be in the following format: E.g. Round 4 - '1: Spades; 3: hearts; 12: dIaMoNdS; 5: CLUBS'";
+    public static Hand ParseHand(string cardCodes) =>
+        new([.. cardCodes.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(ParseCard)]);
 
-    public static Hand ParseHand(string cardDetailsString) =>
-        new([.. cardDetailsString.Split(';').Select(ParseCard)]);
-
-    public static Card ParseCard(string cardDetailString)
+    // The last character is the suit, everything before it is the value.
+    public static Card ParseCard(string cardCode)
     {
-        var splitDetails = cardDetailString.Split(":");
-        if (splitDetails.Length != 2 || !int.TryParse(splitDetails[0], out var number)) throw new ArgumentException(ErrorMessage);
+        var code = cardCode.Trim();
 
-        return new Card(ToCardNumber(number), ToCardSuit(splitDetails[1].Trim()));
+        if (code.Length < 2 || ToCardNumber(code[..^1]) is not { } number || ToCardSuit(code[^1]) is not { } suit)
+        {
+            throw new ArgumentException($"'{code}' is not a card. Use a value (A, 2-10, J, Q, K) and a suit (S, H, D, C), e.g. 10h.");
+        }
+
+        return new Card(number, suit);
     }
 
-    private static CardNumber ToCardNumber(int number) => number switch
+    private static CardNumber? ToCardNumber(string value) => value.ToUpperInvariant() switch
     {
-        1 => CardNumber.Ace,
-        2 => CardNumber.Two,
-        3 => CardNumber.Three,
-        4 => CardNumber.Four,
-        5 => CardNumber.Five,
-        6 => CardNumber.Six,
-        7 => CardNumber.Seven,
-        8 => CardNumber.Eight,
-        9 => CardNumber.Nine,
-        10 => CardNumber.Ten,
-        11 => CardNumber.Jack,
-        12 => CardNumber.Queen,
-        13 => CardNumber.King,
-        _ => throw new ArgumentException("All card values must be between 1 and 13.")
+        "A" => CardNumber.Ace,
+        "2" => CardNumber.Two,
+        "3" => CardNumber.Three,
+        "4" => CardNumber.Four,
+        "5" => CardNumber.Five,
+        "6" => CardNumber.Six,
+        "7" => CardNumber.Seven,
+        "8" => CardNumber.Eight,
+        "9" => CardNumber.Nine,
+        "10" => CardNumber.Ten,
+        "J" => CardNumber.Jack,
+        "Q" => CardNumber.Queen,
+        "K" => CardNumber.King,
+        _ => null
     };
 
-    private static CardSuit ToCardSuit(string suit) => suit.ToLowerInvariant() switch
+    private static CardSuit? ToCardSuit(char suit) => char.ToUpperInvariant(suit) switch
     {
-        "spades" => CardSuit.Spades,
-        "hearts" => CardSuit.Hearts,
-        "diamonds" => CardSuit.Diamonds,
-        "clubs" => CardSuit.Clubs,
-        _ => throw new ArgumentException("All card suits must be either Spades, Hearts, Diamonds or Clubs.")
+        'S' => CardSuit.Spades,
+        'H' => CardSuit.Hearts,
+        'D' => CardSuit.Diamonds,
+        'C' => CardSuit.Clubs,
+        _ => null
     };
 }
