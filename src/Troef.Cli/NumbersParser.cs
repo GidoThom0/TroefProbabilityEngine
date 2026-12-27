@@ -1,4 +1,4 @@
-namespace TroefHand;
+namespace Troef.Cli;
 
 public static class NumbersParser
 {
